@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="56" viewBox="0 0 900 56" role="img" aria-label="Upload an overnight EEG, get the night back as a hypnogram | Held-out subjects: macro-F1 0.829, Cohen's κ 0.842 | Scores an 8-hour night in 0.8 s on a laptop CPU | Educational project. Not a medical device.">
+<title>Upload an overnight EEG, get the night back as a hypnogram | Held-out subjects: macro-F1 0.829, Cohen's κ 0.842 | Scores an 8-hour night in 0.8 s on a laptop CPU | Educational project. Not a medical device.</title>
+<style>
+
+text { font: 500 22px Inter,'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif; fill: #8A8FF7; }
+
+.l0 .clip { transform-box: fill-box; transform-origin: left; animation: k0 16.8s linear infinite; }
+.l0 .caret { animation: c0 16.8s linear infinite; }
+@keyframes k0 {
+  0% { transform: scaleX(0); }
+  0.00% { transform: scaleX(0); animation-timing-function: steps(58, end); }
+  10.50% { transform: scaleX(1); }
+  21.50% { transform: scaleX(1); animation-timing-function: steps(29, end); }
+  24.25%, 100% { transform: scaleX(0); }
+}
+@keyframes c0 {
+  0%, 0.00% { opacity: 0; transform: translateX(0); }
+  0.01% { opacity: 1; transform: translateX(0); animation-timing-function: steps(58, end); }
+  10.50% { opacity: 1; transform: translateX(638px); }
+  21.50% { opacity: 1; transform: translateX(638px); animation-timing-function: steps(29, end); }
+  24.25% { opacity: 1; transform: translateX(0); }
+  24.26%, 100% { opacity: 0; transform: translateX(0); }
+}
+.l1 .clip { transform-box: fill-box; transform-origin: left; animation: k1 16.8s linear infinite; }
+.l1 .caret { animation: c1 16.8s linear infinite; }
+@keyframes k1 {
+  0% { transform: scaleX(0); }
+  25.00% { transform: scaleX(0); animation-timing-function: steps(50, end); }
+  35.50% { transform: scaleX(1); }
+  46.50% { transform: scaleX(1); animation-timing-function: steps(25, end); }
+  49.25%, 100% { transform: scaleX(0); }
+}
+@keyframes c1 {
+  0%, 25.00% { opacity: 0; transform: translateX(0); }
+  25.01% { opacity: 1; transform: translateX(0); animation-timing-function: steps(50, end); }
+  35.50% { opacity: 1; transform: translateX(550px); }
+  46.50% { opacity: 1; transform: translateX(550px); animation-timing-function: steps(25, end); }
+  49.25% { opacity: 1; transform: translateX(0); }
+  49.26%, 100% { opacity: 0; transform: translateX(0); }
+}
+.l2 .clip { transform-box: fill-box; transform-origin: left; animation: k2 16.8s linear infinite; }
+.l2 .caret { animation: c2 16.8s linear infinite; }
+@keyframes k2 {
+  0% { transform: scaleX(0); }
+  50.00% { transform: scaleX(0); animation-timing-function: steps(47, end); }
+  60.50% { transform: scaleX(1); }
+  71.50% { transform: scaleX(1); animation-timing-function: steps(23, end); }
+  74.25%, 100% { transform: scaleX(0); }
+}
+@keyframes c2 {
+  0%, 50.00% { opacity: 0; transform: translateX(0); }
+  50.01% { opacity: 1; transform: translateX(0); animation-timing-function: steps(47, end); }
+  60.50% { opacity: 1; transform: translateX(517px); }
+  71.50% { opacity: 1; transform: translateX(517px); animation-timing-function: steps(23, end); }
+  74.25% { opacity: 1; transform: translateX(0); }
+  74.26%, 100% { opacity: 0; transform: translateX(0); }
+}
+.l3 .clip { transform-box: fill-box; transform-origin: left; animation: k3 16.8s linear infinite; }
+.l3 .caret { animation: c3 16.8s linear infinite; }
+@keyframes k3 {
+  0% { transform: scaleX(0); }
+  75.00% { transform: scaleX(0); animation-timing-function: steps(42, end); }
+  85.50% { transform: scaleX(1); }
+  96.50% { transform: scaleX(1); animation-timing-function: steps(21, end); }
+  99.25%, 100% { transform: scaleX(0); }
+}
+@keyframes c3 {
+  0%, 75.00% { opacity: 0; transform: translateX(0); }
+  75.01% { opacity: 1; transform: translateX(0); animation-timing-function: steps(42, end); }
+  85.50% { opacity: 1; transform: translateX(462px); }
+  96.50% { opacity: 1; transform: translateX(462px); animation-timing-function: steps(21, end); }
+  99.25% { opacity: 1; transform: translateX(0); }
+  99.26%, 100% { opacity: 0; transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hidden { display: none; }
+  .static .caret { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+
+<g class="l0 hidden">
+  <clipPath id="c0"><rect class="clip" x="129.0" y="0" width="642" height="56"/></clipPath>
+  <text x="131.0" y="36.0" textLength="638" lengthAdjust="spacing" clip-path="url(#c0)">Upload an overnight EEG, get the night back as a hypnogram</text>
+  <rect class="caret" x="132.0" y="15.0" width="2" height="26" fill="#8A8FF7"/>
+</g>
+<g class="l1 static">
+  <clipPath id="c1"><rect class="clip" x="173.0" y="0" width="554" height="56"/></clipPath>
+  <text x="175.0" y="36.0" textLength="550" lengthAdjust="spacing" clip-path="url(#c1)">Held-out subjects: macro-F1 0.829, Cohen's κ 0.842</text>
+  <rect class="caret" x="176.0" y="15.0" width="2" height="26" fill="#8A8FF7"/>
+</g>
+<g class="l2 hidden">
+  <clipPath id="c2"><rect class="clip" x="189.5" y="0" width="521" height="56"/></clipPath>
+  <text x="191.5" y="36.0" textLength="517" lengthAdjust="spacing" clip-path="url(#c2)">Scores an 8-hour night in 0.8 s on a laptop CPU</text>
+  <rect class="caret" x="192.5" y="15.0" width="2" height="26" fill="#8A8FF7"/>
+</g>
+<g class="l3 hidden">
+  <clipPath id="c3"><rect class="clip" x="217.0" y="0" width="466" height="56"/></clipPath>
+  <text x="219.0" y="36.0" textLength="462" lengthAdjust="spacing" clip-path="url(#c3)">Educational project. Not a medical device.</text>
+  <rect class="caret" x="220.0" y="15.0" width="2" height="26" fill="#8A8FF7"/>
+</g>
+</svg>

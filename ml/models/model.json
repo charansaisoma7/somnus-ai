@@ -1,0 +1,70 @@
+{
+  "name": "SomnusNet",
+  "version": "0.1.0",
+  "exported_at": "2026-12-15T19:48:46+00:00",
+  "architecture": "multi-scale CNN epoch encoder + lstm",
+  "n_parameters": 499845,
+  "input": {
+    "name": "eeg",
+    "shape": [
+      "batch",
+      9,
+      3000
+    ],
+    "dtype": "float32"
+  },
+  "output": {
+    "name": "logits",
+    "shape": [
+      "batch",
+      9,
+      5
+    ]
+  },
+  "seq_len": 9,
+  "stride": 4,
+  "sfreq": 100,
+  "epoch_sec": 30,
+  "channel": "EEG Fpz-Cz",
+  "bandpass_hz": [
+    0.3,
+    35.0
+  ],
+  "normalization": "per-recording robust z-score: (x - median) / (IQR / 1.349)",
+  "stages": [
+    "Wake",
+    "N1",
+    "N2",
+    "N3",
+    "REM"
+  ],
+  "test_metrics": {
+    "macro_f1": 0.8291639430910343,
+    "kappa": 0.8421095013764685,
+    "accuracy": 0.8834516657564172,
+    "data_source": "sleep-edf",
+    "n_subjects": {
+      "train": 13,
+      "val": 3,
+      "test": 4
+    },
+    "val_macro_f1": 0.8008650935713495,
+    "per_class_f1": {
+      "Wake": 0.9527896995708154,
+      "N1": 0.5452847805788982,
+      "N2": 0.8945454545454545,
+      "N3": 0.850624192854068,
+      "REM": 0.9025755879059351
+    }
+  },
+  "export_checks": {
+    "max_abs_diff_onnx": 1.6689300537109375e-06,
+    "max_abs_diff_torchscript": 0.0,
+    "onnx_cpu_ms_per_8h_night": 776.0
+  },
+  "files": {
+    "somnus.onnx": "9c9d8e1b6c011eadcd90bf9128ce2b02e800ea689a26da1e2f44300058d7dafa",
+    "somnus.torchscript.pt": "d2ad6381d9f77503ac1dabba98c2eb3929b3018532d1430473592dfc01709d49"
+  },
+  "disclaimer": "Educational project. Not a medical device. Not for clinical use."
+}

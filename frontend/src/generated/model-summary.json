@@ -1,0 +1,216 @@
+{
+ "stages": [
+  "Wake",
+  "N1",
+  "N2",
+  "N3",
+  "REM"
+ ],
+ "model": {
+  "name": "SomnusNet",
+  "version": "0.1.0",
+  "architecture": "multi-scale CNN epoch encoder + lstm",
+  "n_parameters": 499845,
+  "seq_len": 9,
+  "sfreq": 100,
+  "channel": "EEG Fpz-Cz",
+  "bandpass_hz": [
+   0.3,
+   35.0
+  ],
+  "export_checks": {
+   "max_abs_diff_onnx": 1.6689300537109375e-06,
+   "max_abs_diff_torchscript": 0.0,
+   "onnx_cpu_ms_per_8h_night": 776.0
+  }
+ },
+ "data": {
+  "source": "sleep-edf",
+  "n_subjects": {
+   "train": 13,
+   "val": 3,
+   "test": 4
+  },
+  "n_recordings": {
+   "train": 25,
+   "val": 6,
+   "test": 8
+  },
+  "test_epochs": 9155
+ },
+ "selected": {
+  "name": "SomnusNet (lstm, L=9)",
+  "accuracy": 0.8834516657564172,
+  "macro_f1": 0.8291639430910343,
+  "kappa": 0.8421095013764685,
+  "per_class_f1": {
+   "Wake": 0.9527896995708154,
+   "N1": 0.5452847805788982,
+   "N2": 0.8945454545454545,
+   "N3": 0.850624192854068,
+   "REM": 0.9025755879059351
+  },
+  "per_class": {
+   "Wake": {
+    "f1": 0.9527896995708154,
+    "precision": 0.9856931425752343,
+    "recall": 0.9220119981541302,
+    "support": 2167
+   },
+   "N1": {
+    "f1": 0.5452847805788982,
+    "precision": 0.44648318042813456,
+    "recall": 0.7002398081534772,
+    "support": 417
+   },
+   "N2": {
+    "f1": 0.8945454545454545,
+    "precision": 0.8643243243243244,
+    "recall": 0.9269565217391305,
+    "support": 3450
+   },
+   "N3": {
+    "f1": 0.850624192854068,
+    "precision": 0.9772502472799208,
+    "recall": 0.7530487804878049,
+    "support": 1312
+   },
+   "REM": {
+    "f1": 0.9025755879059351,
+    "precision": 0.9143505388542258,
+    "recall": 0.8911000552791598,
+    "support": 1809
+   }
+  },
+  "confusion_matrix": [
+   [
+    1998,
+    156,
+    9,
+    1,
+    3
+   ],
+   [
+    22,
+    292,
+    51,
+    1,
+    51
+   ],
+   [
+    5,
+    129,
+    3198,
+    21,
+    97
+   ],
+   [
+    0,
+    6,
+    318,
+    988,
+    0
+   ],
+   [
+    2,
+    71,
+    124,
+    0,
+    1612
+   ]
+  ],
+  "val_macro_f1": 0.8008650935713495,
+  "best_epoch": 4,
+  "train_seconds": 536.3
+ },
+ "baselines": [
+  {
+   "name": "bandpower+lightgbm",
+   "accuracy": 0.8772255598033861,
+   "macro_f1": 0.8069618657018177,
+   "kappa": 0.8336880142096251,
+   "per_class_f1": {
+    "Wake": 0.9405780346820809,
+    "N1": 0.45243619489559167,
+    "N2": 0.8926989569938562,
+    "N3": 0.8743038981702467,
+    "REM": 0.874792243767313
+   }
+  },
+  {
+   "name": "bandpower+logreg",
+   "accuracy": 0.860404150737302,
+   "macro_f1": 0.7967105119413918,
+   "kappa": 0.8141966514174638,
+   "per_class_f1": {
+    "Wake": 0.9010575793184489,
+    "N1": 0.4324817518248175,
+    "N2": 0.888147923613216,
+    "N3": 0.8989598811292719,
+    "REM": 0.8629054238212047
+   }
+  }
+ ],
+ "ablation": {
+  "data_source": "sleep-edf",
+  "selected_by": "val_macro_f1",
+  "selected_seq_len": 9,
+  "rows": [
+   {
+    "seq_len": 1,
+    "val_macro_f1": 0.7488540472472892,
+    "test_macro_f1": 0.7879578006501405,
+    "test_kappa": 0.8115535745588738,
+    "test_accuracy": 0.8582195521572911,
+    "test_f1_n1": 0.37274220032840727,
+    "best_epoch": 12,
+    "train_seconds": 627.1,
+    "run": "lstm_L1"
+   },
+   {
+    "seq_len": 3,
+    "val_macro_f1": 0.7821650192564863,
+    "test_macro_f1": 0.8289662805511961,
+    "test_kappa": 0.8444191840669073,
+    "test_accuracy": 0.8829055161114145,
+    "test_f1_n1": 0.49919743178170145,
+    "best_epoch": 18,
+    "train_seconds": 946.5,
+    "run": "lstm_L3"
+   },
+   {
+    "seq_len": 5,
+    "val_macro_f1": 0.7715070690961296,
+    "test_macro_f1": 0.8340221340653402,
+    "test_kappa": 0.8488293306745206,
+    "test_accuracy": 0.8862916439104315,
+    "test_f1_n1": 0.5218827415359207,
+    "best_epoch": 18,
+    "train_seconds": 655.5,
+    "run": "lstm_L5"
+   },
+   {
+    "seq_len": 9,
+    "val_macro_f1": 0.8008650935713495,
+    "test_macro_f1": 0.8291639430910343,
+    "test_kappa": 0.8421095013764685,
+    "test_accuracy": 0.8834516657564172,
+    "test_f1_n1": 0.5452847805788982,
+    "best_epoch": 4,
+    "train_seconds": 536.3,
+    "run": "lstm_L9"
+   },
+   {
+    "seq_len": 15,
+    "val_macro_f1": 0.800364122174791,
+    "test_macro_f1": 0.8410987678363421,
+    "test_kappa": 0.8568041549824247,
+    "test_accuracy": 0.892408519934462,
+    "test_f1_n1": 0.5318791946308725,
+    "best_epoch": 14,
+    "train_seconds": 603.9,
+    "run": "lstm_L15"
+   }
+  ]
+ }
+}

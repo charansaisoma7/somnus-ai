@@ -1,0 +1,79 @@
+# SomnusAI full stack: web app, API, background worker and Redis.
+#   cp .env.example .env    # optional: every value below has a default
+#   docker compose up --build
+# Then open http://localhost:3000 (API docs at http://localhost:8000/docs).
+
+name: somnus
+
+x-api-env: &api-env
+  SOMNUS_ENV: ${SOMNUS_ENV:-production}
+  SOMNUS_LOG_LEVEL: ${SOMNUS_LOG_LEVEL:-INFO}
+  SOMNUS_LOG_JSON: ${SOMNUS_LOG_JSON:-true}
+  SOMNUS_QUEUE_BACKEND: redis
+  SOMNUS_REDIS_URL: redis://redis:6379/0
+  SOMNUS_WORK_DIR: /data/work
+  SOMNUS_MAX_UPLOAD_MB: ${SOMNUS_MAX_UPLOAD_MB:-300}
+  SOMNUS_JOB_TTL_MINUTES: ${SOMNUS_JOB_TTL_MINUTES:-60}
+  SOMNUS_CORS_ORIGINS: '${SOMNUS_CORS_ORIGINS:-["http://localhost:3000","http://127.0.0.1:3000"]}'
+  SOMNUS_RATE_LIMIT_ANALYZE_PER_MIN: ${SOMNUS_RATE_LIMIT_ANALYZE_PER_MIN:-10}
+  SOMNUS_RATE_LIMIT_DEFAULT_PER_MIN: ${SOMNUS_RATE_LIMIT_DEFAULT_PER_MIN:-240}
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+        NEXT_PUBLIC_REPO_URL: ${NEXT_PUBLIC_REPO_URL:-}
+    image: somnus-frontend:local
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    image: somnus-api:local
+    environment: *api-env
+    ports:
+      - "${API_PORT:-8000}:8000"
+    volumes:
+      - work:/data/work # uploads and results, shared with the worker
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  worker:
+    # Same image as the API service builds (`up --build` builds it first), so
+    # it is never pulled from a registry and never built twice.
+    image: somnus-api:local
+    pull_policy: never
+    command: ["python", "-m", "app.worker"]
+    environment: *api-env
+    volumes:
+      - work:/data/work
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      disable: true
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  work:

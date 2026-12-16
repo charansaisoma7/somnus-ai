@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "somnus"
+version = "0.1.0"
+description = "SomnusAI: automatic sleep staging from single-channel EEG (Sleep-EDF)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+# Core deps are deliberately light: the API image installs `somnus` without
+# the [train] extra so it never pulls in PyTorch / LightGBM.
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "mne>=1.6",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+train = [
+    "torch>=2.2",
+    "scikit-learn>=1.4",
+    "lightgbm>=4.3",
+    "matplotlib>=3.8",
+    "pandas>=2.1",
+    "onnx>=1.16",
+    "onnxscript>=0.2",  # torch.onnx.export(dynamo=True)
+    "onnxruntime>=1.18",
+]
+dev = ["pytest>=8", "ruff>=0.5", "mypy>=1.10", "types-PyYAML"]
+
+[tool.setuptools.packages.find]
+include = ["somnus*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+warn_unused_ignores = true
+check_untyped_defs = true

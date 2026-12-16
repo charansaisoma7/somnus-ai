@@ -1,0 +1,25 @@
+{
+  "source": "synthetic",
+  "train": [
+    "syn000",
+    "syn001",
+    "syn002",
+    "syn003",
+    "syn004",
+    "syn005",
+    "syn007",
+    "syn008",
+    "syn012",
+    "syn013",
+    "syn014"
+  ],
+  "val": [
+    "syn009",
+    "syn010"
+  ],
+  "test": [
+    "syn006",
+    "syn011",
+    "syn015"
+  ]
+}

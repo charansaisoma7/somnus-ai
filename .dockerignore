@@ -1,0 +1,27 @@
+# Build context is the repo root; send only what the images need.
+**/.git
+**/.github
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+**/.venv
+**/venv
+**/node_modules
+**/.next
+**/.env
+**/.env.*
+!**/.env.example
+
+# Data, training runs and local job files (large, regenerable)
+data/
+ml/runs/
+ml/checkpoints/
+ml/tests/
+backend/tests/
+.somnus-work/
+notebooks/
+docs/
+scripts/
+reports/*.png

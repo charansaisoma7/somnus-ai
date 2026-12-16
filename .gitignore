@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Data & artifacts (large / regenerable)
+/data/
+!/data/.gitkeep
+ml/runs/
+ml/checkpoints/
+*.pt
+*.ckpt
+mlruns/
+wandb/
+
+# Exported models are tracked selectively (see ml/models/README.md)
+ml/models/*
+!ml/models/README.md
+!ml/models/somnus.onnx
+!ml/models/somnus.torchscript.pt
+!ml/models/model.json
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+
+# Env / OS / IDE
+.env
+.env.local
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+
+# API job working directory
+.somnus-work/
